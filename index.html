@@ -109,6 +109,7 @@ blockquote{margin:14px 0 0;padding:16px;background:rgba(0,0,0,.22);border-radius
 .gallery img{width:100%;height:210px;object-fit:cover}
 .gallery figcaption{padding:10px 12px;font-weight:800;font-size:14px}
 .gallery figcaption span{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.cam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 /* Join */
 .join{background:var(--amber);color:#2b1600;border-radius:24px;padding:32px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
 .join h2{font-size:36px;margin-bottom:10px}
@@ -119,7 +120,7 @@ footer{padding:36px 0 44px;border-top:1px solid var(--line);color:var(--muted)}
 footer a{font-weight:700}
 .foot{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
 @media(max-width:860px){
-  .hero-grid,.about,.project,.daily-grid,.join{grid-template-columns:1fr}
+  .hero-grid,.about,.project,.daily-grid,.join,.cam-grid{grid-template-columns:1fr}
   .hero-copy{padding:36px 0 28px}
   .hero-img{min-height:280px}
   .pillars{grid-template-columns:1fr}
@@ -254,7 +255,7 @@ footer a{font-weight:700}
     </ul>
   </div>
 </div></section>
- <section id="livecam"><div class="wrap"><div class="sec-head"><div class="kicker">🔴 Live now</div><h2>Watch wildlife live</h2><p>Live from Ash Wood in Yorkshire — barn owls and kestrels in their nests, and badgers, foxes and deer visiting the pond. Filmed by wildlife artist Robert Fuller, shared here for you to enjoy.</p></div><div class="card" style="overflow:hidden"><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/bnQloTGd3OY" title="Live wildlife cam — Ash Wood" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><div class="card-body"><p>If the cam is not playing, <a href="https://www.youtube.com/watch?v=bnQloTGd3OY" target="_blank" rel="noopener">watch it on YouTube</a> or <a href="https://www.robertefuller.com/pages/live-from-ash-wood" target="_blank" rel="noopener">on Robert Fuller&#39;s site</a>. Live cams sometimes go quiet at night or between seasons — check back again.</p></div></div></div></section>
+ <section id="livecam"><div class="wrap"><div class="sec-head"><div class="kicker">🔴 Live now</div><h2>Watch wildlife live</h2><p>Three live wildlife cams, streaming day and night from around the UK. Pick one and watch — you never know who will wander into shot.</p></div><div class="cam-grid"><div class="card" style="overflow:hidden"><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/bnQloTGd3OY" title="Live wildlife cam — Ash Wood" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><div class="card-body"><h3 style="margin:0 0 6px">🦉 Ash Wood, Yorkshire</h3><p style="margin:0">Barn owls and kestrels in their nests, and badgers, foxes and deer at the pond. Filmed by wildlife artist Robert Fuller.</p></div></div><div class="card" style="overflow:hidden"><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/Ia0lFcuYprM" title="Live wildlife cam — Surrey bird feeder" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><div class="card-body"><h3 style="margin:0 0 6px">🐦 Surrey bird feeder</h3><p style="margin:0">Garden birds at the feeder all day, run by Surrey Wildlife Trust. Robins, blue tits, finches and more.</p></div></div><div class="card" style="overflow:hidden"><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/xO5a0EbishI" title="Live wildlife cam — Sheffield garden feeder" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div><div class="card-body"><h3 style="margin:0 0 6px">🦊 Sheffield garden feeder, 4K</h3><p style="margin:0">A garden feeder in Sheffield, live in 4K. Tits and robins by day — a fox often visits after dark.</p></div></div></div><p style="margin-top:16px">If a cam is not playing, the stream may be offline for a while — check back again. Live cams sometimes go quiet at night or between seasons.</p></div></section>
 </main>
 
 <footer><div class="wrap foot">
