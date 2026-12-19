@@ -344,5 +344,86 @@ footer a{font-weight:700}
   });
 })();
 </script>
+<!-- WILDLIFE HELPER START -->
+<style>
+#wdh-btn{position:fixed;right:16px;bottom:16px;z-index:9999;background:#1b7a3d;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-size:17px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer;font-family:inherit}
+#wdh-panel{position:fixed;right:16px;bottom:76px;z-index:9999;width:min(360px,calc(100vw - 32px));max-height:min(540px,calc(100vh - 110px));display:none;flex-direction:column;background:#fff;color:#12261a;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.4);overflow:hidden;font-family:inherit}
+#wdh-head{background:#1b7a3d;color:#fff;padding:14px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+#wdh-close{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1}
+#wdh-msgs{padding:14px;overflow-y:auto;font-size:16px;line-height:1.45}
+#wdh-msgs .m{margin:0 0 10px;padding:10px 12px;border-radius:14px;max-width:88%}
+#wdh-msgs .bot{background:#e8f5ec}
+#wdh-msgs .me{background:#1b7a3d;color:#fff;margin-left:auto}
+#wdh-msgs a{color:#1b7a3d;font-weight:700}
+#wdh-quick{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+#wdh-quick button{background:#e8f5ec;border:1px solid #1b7a3d;color:#12261a;border-radius:999px;padding:8px 12px;font-size:15px;cursor:pointer;font-family:inherit}
+#wdh-form{display:flex;gap:8px;padding:12px;border-top:1px solid #ddd}
+#wdh-input{flex:1;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:999px;font-family:inherit}
+#wdh-send{background:#1b7a3d;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;font-family:inherit}
+</style>
+<button id="wdh-btn" aria-label="Ask the Wildlife Helper">💬 Ask for help</button>
+<div id="wdh-panel" role="dialog" aria-label="Wildlife Helper chat">
+  <div id="wdh-head"><span>🦔 Wildlife Helper</span><button id="wdh-close" aria-label="Close help">×</button></div>
+  <div id="wdh-msgs"></div>
+  <div id="wdh-quick"></div>
+  <form id="wdh-form"><input id="wdh-input" type="text" placeholder="Type your question…" autocomplete="off"><button id="wdh-send" type="submit">Send</button></form>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('wdh-btn'),panel=document.getElementById('wdh-panel'),
+      msgs=document.getElementById('wdh-msgs'),quick=document.getElementById('wdh-quick'),
+      form=document.getElementById('wdh-form'),input=document.getElementById('wdh-input'),started=false;
+  var ANSWERS=[
+    {k:['injur','hurt','sick','orphan','rescue','found a','found an','poorly','trapped','stuck'],
+     a:'If you have found a sick, injured or orphaned wild animal, stay calm and keep your distance. Call the <strong>RSPCA on 0300 1234 999</strong> (24 hours), or see our <a href="#rescue">emergency rescue list</a> for local rescues near Walsall. If a wildlife crime is happening right now, call <strong>999</strong>.'},
+    {k:['hedgehog'],
+     a:'Hedgehogs love a gap in the fence (a 13cm “hedgehog highway”), fresh water in a shallow dish, and piles of leaves to shelter in. Check before strimming or lighting a bonfire. For an injured hedgehog near Walsall, West Midlands Hedgehog Rescue is on <strong>01922 419532</strong>.'},
+    {k:['join','member','group','facebook','follow'],
+     a:'Everyone is welcome! Follow our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> for the daily story and fact, and join the <a href="https://facebook.com/groups/337872800885582/" target="_blank" rel="noopener">wildlife defenders united ™ group</a> to share photos and sightings.'},
+    {k:['litter','pick','clean','rubbish'],
+     a:'We run litter picks locally — keeping streets, woods and riversides clean and safe for wildlife. Keep an eye on our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> for the next one, and come along! You can see the team out picking in our <a href="#team">Meet the team</a> section.'},
+    {k:['daily','story','fact','post','7am','6pm'],
+     a:'We post on Facebook every day: a <strong>positive nature story at 7am</strong> and a <strong>cool fact at 6pm</strong>. You can read more in our <a href="#daily">daily posts section</a>.'},
+    {k:['cam','camera','live','watch','owl','badger'],
+     a:'We have three live wildlife cams streaming day and night — Ash Wood in Yorkshire, a Surrey bird feeder, and a garden feeder in South Wales. Watch them in our <a href="#livecam">live cam section</a>. They play muted to start with; tap the speaker for sound.'},
+    {k:['team','who are','about','nigel'],
+     a:'We are local people based in <strong>Walsall</strong> who love wildlife. Meet us in our <a href="#team">Meet the team</a> section, and read more <a href="#about">about us</a>.'},
+    {k:['cannock','chase','deer'],
+     a:'Our conservation team is heading to <strong>Cannock Chase</strong> to set up wildlife cameras and collect data for future reference. See our <a href="#projects">projects</a> for more.'},
+    {k:['bird','nest','box','feeder'],
+     a:'Birds love topped-up feeders, fresh water, and berries and seed heads left on shrubs over winter. A nest box with a 2.5cm hole suits blue tits, 2.8cm great tits and 3.2cm sparrows — no perch needed.'},
+    {k:['contact','email','message','phone','talk'],
+     a:'You can email the team at <a href="mailto:wildlife_defenders_team@yahoo.com">wildlife_defenders_team@yahoo.com</a>, or message us through our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a>.'},
+    {k:['lodge','head office','visit'],
+     a:'Step inside our <a href="lodge.html">Wildlife Defenders United lodge</a> or our <a href="head-office.html">Head Office</a> — tap the doors, signs and post box in the pictures and each one takes you somewhere different.'},
+    {k:['hello','hi','hey'],
+     a:'Hello! 👋 Ask me about injured animals, joining the group, litter picks, the daily posts or the live cams — or tap one of the buttons below.'},
+    {k:['thank'],
+     a:'You are very welcome 💚 Thank you for caring about our wildlife.'}
+  ];
+  var FALLBACK='I am a simple helper, so I might not know that one yet. Try asking about an injured animal, joining the group, litter picks, daily posts or live cams — or message us on our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> and a real person will help.';
+  function add(html,who){var d=document.createElement('div');d.className='m '+who;d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+  function answer(q){
+    var s=q.toLowerCase();
+    for(var i=0;i<ANSWERS.length;i++){var ks=ANSWERS[i].k;
+      for(var j=0;j<ks.length;j++){if(s.indexOf(ks[j])>-1){add(ANSWERS[i].a,'bot');return;}}}
+    add(FALLBACK,'bot');
+  }
+  var QUICK=['Found an injured animal','How do I join?','Litter picks','Live cams','Daily posts','Contact the team'];
+  QUICK.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;
+    b.addEventListener('click',function(){add(q,'me');answer(q);});quick.appendChild(b);});
+  btn.addEventListener('click',function(){
+    var open=panel.style.display==='flex';
+    panel.style.display=open?'none':'flex';
+    if(!open&&!started){started=true;
+      add('Hello! 🦔 I am the Wildlife Helper. Ask me a question, or tap a button below.','bot');}
+    if(!open)input.focus();
+  });
+  document.getElementById('wdh-close').addEventListener('click',function(){panel.style.display='none';});
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var q=input.value.trim();if(!q)return;input.value='';add(q.replace(/</g,'&lt;'),'me');answer(q);});
+})();
+</script>
+<!-- WILDLIFE HELPER END -->
 </body>
 </html>
