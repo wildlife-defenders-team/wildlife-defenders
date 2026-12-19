@@ -158,6 +158,97 @@ footer a{font-weight:700}
 </div></header>
 
 <main id="top">
+<!-- VIRTUAL HELPER START -->
+<section id="willow" style="padding:26px 0"><div class="wrap">
+  <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:20px">
+    <div style="text-align:center;flex:0 0 auto;margin:0 auto">
+      <img src="helper-willow.jpg" alt="Willow, our virtual Wildlife Defenders helper, with a hedgehog on her shoulder" style="width:170px;height:170px;object-fit:cover;border-radius:50%;border:4px solid #1b7a3d;display:block">
+      <p style="margin:10px 0 2px"><strong>Willow</strong></p>
+      <p style="margin:0;color:var(--muted);font-size:14px">Our virtual helper 🦔</p>
+      <button id="willow-voice" type="button" style="margin-top:10px;background:#1b7a3d;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit">🔊 Hear Willow talk</button>
+    </div>
+    <div style="flex:1 1 300px;min-width:min(320px,100%)">
+      <h2 style="margin:0 0 6px">Chat with Willow 👋</h2>
+      <p style="margin:0 0 12px;color:var(--muted)">Willow is our virtual helper — ask her about injured animals, joining the group, litter picks, live cams or the daily posts.</p>
+      <div id="willow-msgs" style="background:#fff;color:#12261a;border:1px solid var(--line);border-radius:16px;padding:14px;max-height:300px;overflow-y:auto;font-size:16px;line-height:1.45"></div>
+      <div id="willow-quick" style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"></div>
+      <form id="willow-form" style="display:flex;gap:8px">
+        <input id="willow-input" type="text" placeholder="Ask Willow a question…" autocomplete="off" style="flex:1;font-size:16px;padding:11px 14px;border:1px solid #bbb;border-radius:999px;font-family:inherit">
+        <button type="submit" style="background:#1b7a3d;color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:inherit">Send</button>
+      </form>
+    </div>
+  </div>
+</div></section>
+<script>
+(function(){
+  var msgs=document.getElementById('willow-msgs'),quick=document.getElementById('willow-quick'),
+      form=document.getElementById('willow-form'),input=document.getElementById('willow-input'),
+      voiceBtn=document.getElementById('willow-voice'),voiceOn=false;
+  var ANSWERS=[
+    {k:['injur','hurt','sick','orphan','rescue','found a','found an','poorly','trapped','stuck'],
+     a:'If you have found a sick, injured or orphaned wild animal, stay calm and keep your distance. Call the <strong>RSPCA on 0300 1234 999</strong> (24 hours), or see our <a href="#rescue">emergency rescue list</a> for local rescues near Walsall. If a wildlife crime is happening right now, call <strong>999</strong>.'},
+    {k:['hedgehog'],
+     a:'Hedgehogs love a gap in the fence (a 13cm “hedgehog highway”), fresh water in a shallow dish, and piles of leaves to shelter in. Check before strimming or lighting a bonfire. For an injured hedgehog near Walsall, West Midlands Hedgehog Rescue is on <strong>01922 419532</strong>.'},
+    {k:['join','member','group','facebook','follow'],
+     a:'Everyone is welcome! Follow our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> for the daily story and fact, and join the <a href="https://facebook.com/groups/337872800885582/" target="_blank" rel="noopener">wildlife defenders united ™ group</a> to share photos and sightings.'},
+    {k:['litter','pick','clean','rubbish'],
+     a:'We run litter picks locally — keeping streets, woods and riversides clean and safe for wildlife. Keep an eye on our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> for the next one, and come along! You can see the team out picking in our <a href="#team">Meet the team</a> section.'},
+    {k:['daily','story','fact','post','7am','6pm'],
+     a:'We post on Facebook every day: a <strong>positive nature story at 7am</strong> and a <strong>cool fact at 6pm</strong>. You can read more in our <a href="#daily">daily posts section</a>.'},
+    {k:['cam','camera','live','watch','owl','badger'],
+     a:'We have three live wildlife cams streaming day and night — Ash Wood in Yorkshire, a Surrey bird feeder, and a garden feeder in South Wales. Watch them in our <a href="#livecam">live cam section</a>. They play muted to start with; tap the speaker for sound.'},
+    {k:['team','who are','about','nigel','ruby','amber','founder'],
+     a:'We are local people based in <strong>Walsall</strong> who love wildlife — Nigel our founder, his daughter Ruby, and Amber our Animal Conservation Expert. Meet us all in our <a href="#team">Meet the team</a> section.'},
+    {k:['cannock','chase','deer'],
+     a:'Our conservation team is heading to <strong>Cannock Chase</strong> to set up wildlife cameras and collect data for future reference. See our <a href="#projects">projects</a> for more.'},
+    {k:['bird','nest','box','feeder'],
+     a:'Birds love topped-up feeders, fresh water, and berries and seed heads left on shrubs over winter. A nest box with a 2.5cm hole suits blue tits, 2.8cm great tits and 3.2cm sparrows — no perch needed.'},
+    {k:['contact','email','message','phone','talk'],
+     a:'You can email the team at <a href="mailto:wildlife_defenders_team@yahoo.com">wildlife_defenders_team@yahoo.com</a>, or message us through our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a>.'},
+    {k:['lodge','head office','visit'],
+     a:'Step inside our <a href="lodge.html">Wildlife Defenders United lodge</a> or our <a href="head-office.html">Head Office</a> — tap the doors, signs and post box in the pictures and each one takes you somewhere different.'},
+    {k:['hello','hi','hey','willow'],
+     a:'Hello! 👋 I am Willow. Ask me about injured animals, joining the group, litter picks, the daily posts or the live cams — or tap one of the buttons below.'},
+    {k:['thank'],
+     a:'You are very welcome 💚 Thank you for caring about our wildlife.'}
+  ];
+  var FALLBACK='I am still learning, so I might not know that one yet. Try asking about an injured animal, joining the group, litter picks, daily posts or live cams — or message us on our <a href="https://www.facebook.com/wildlifedefenders2021" target="_blank" rel="noopener">Facebook Page</a> and a real person will help.';
+  function speak(html){
+    if(!voiceOn||!('speechSynthesis' in window))return;
+    var t=html.replace(/<[^>]*>/g,'');
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=1;
+    window.speechSynthesis.speak(u);
+  }
+  function add(html,who){
+    var d=document.createElement('div');
+    d.style.cssText='margin:0 0 10px;padding:10px 12px;border-radius:14px;max-width:88%'+(who==='me'?';background:#1b7a3d;color:#fff;margin-left:auto':';background:#e8f5ec');
+    d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+    if(who==='bot')speak(html);
+  }
+  function answer(q){
+    var s=q.toLowerCase();
+    for(var i=0;i<ANSWERS.length;i++){var ks=ANSWERS[i].k;
+      for(var j=0;j<ks.length;j++){if(s.indexOf(ks[j])>-1){add(ANSWERS[i].a,'bot');return;}}}
+    add(FALLBACK,'bot');
+  }
+  var QUICK=['Found an injured animal','How do I join?','Litter picks','Live cams','Daily posts','Meet the team'];
+  QUICK.forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;
+    b.style.cssText='background:#e8f5ec;border:1px solid #1b7a3d;color:#12261a;border-radius:999px;padding:8px 12px;font-size:15px;cursor:pointer;font-family:inherit';
+    b.addEventListener('click',function(){add(q,'me');answer(q);});quick.appendChild(b);});
+  voiceBtn.addEventListener('click',function(){
+    voiceOn=!voiceOn;
+    voiceBtn.textContent=voiceOn?'🔇 Willow voice on — tap to mute':'🔊 Hear Willow talk';
+    if(voiceOn)add('Hello! I am Willow, your Wildlife Defenders helper. Ask me anything about helping our wildlife.','bot');
+    else if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  });
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var q=input.value.trim();if(!q)return;input.value='';add(q.replace(/</g,'&lt;'),'me');answer(q);});
+  add('Hello! 🦔 I am Willow, your virtual Wildlife Defenders helper. Ask me a question, or tap a button below.','bot');
+})();
+</script>
+<!-- VIRTUAL HELPER END -->
+
 <section id="lodge" style="background:var(--surface2);border-block:1px solid var(--line)"><div class="wrap"><div class="sec-head"><div class="kicker">🌲 Step inside</div><h2>Visit our Wildlife Defenders United lodge</h2><p>Our wooden lodge in the woods — tap the Reception doors, the signposts, the mail box or the bins in the picture and each one takes you somewhere different.</p></div><p><a href="lodge.html"><img src="lodge-1.jpg" alt="The Wildlife Defenders United lodge — tap the doors, signs and mail box" style="width:100%;border-radius:16px;display:block"></a></p><p><a class="btn" href="lodge.html" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#1b7a3d;color:#fff;text-decoration:none;font-weight:700">🌲 Step inside the lodge →</a></p></div></section>
 
 <!-- HERO -->
